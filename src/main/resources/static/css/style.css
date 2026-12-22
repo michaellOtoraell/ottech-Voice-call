@@ -1,0 +1,244 @@
+/* White and light blue only. Solid colors, no gradients. */
+:root {
+  --white: #ffffff;
+  --lb-50: #f4f9ff;
+  --lb-100: #e6f2fd;
+  --lb-200: #d2e7fb;
+  --lb-300: #b8d9f6;
+  --lb-400: #92c3ef;
+  --ink: #17283a;
+  --ink-soft: #55697d;
+}
+
+html, body { height: 100%; margin: 0; }
+body { background: var(--white); color: var(--ink); }
+
+.text-muted-lb { color: var(--ink-soft); }
+
+/* Buttons */
+.btn-lb {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--lb-300);
+  --bs-btn-border-color: var(--lb-400);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--lb-400);
+  --bs-btn-hover-border-color: var(--lb-400);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--lb-400);
+  --bs-btn-active-border-color: var(--lb-400);
+  --bs-btn-disabled-color: var(--ink-soft);
+  --bs-btn-disabled-bg: var(--lb-100);
+  --bs-btn-disabled-border-color: var(--lb-200);
+  --bs-btn-focus-shadow-rgb: 146, 195, 239;
+}
+
+.btn-outline-lb {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--white);
+  --bs-btn-border-color: var(--lb-400);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--lb-100);
+  --bs-btn-hover-border-color: var(--lb-400);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--lb-200);
+  --bs-btn-active-border-color: var(--lb-400);
+  --bs-btn-disabled-color: var(--ink-soft);
+  --bs-btn-disabled-bg: var(--white);
+  --bs-btn-disabled-border-color: var(--lb-200);
+  --bs-btn-focus-shadow-rgb: 146, 195, 239;
+}
+
+/* Inputs */
+.form-control { border-color: var(--lb-300); color: var(--ink); }
+.form-control:focus {
+  border-color: var(--lb-400);
+  box-shadow: 0 0 0 0.2rem var(--lb-200);
+}
+
+/* Join screen */
+.join-view {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  background: var(--lb-50);
+  padding: 1rem 0;
+}
+.panel {
+  background: var(--white);
+  border: 1px solid var(--lb-200);
+  border-radius: 0.5rem;
+}
+
+/* Notices */
+.notice {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--lb-100);
+  border-left: 4px solid var(--lb-400);
+  font-size: 0.9rem;
+}
+
+/* App shell */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  padding-top: calc(0.6rem + env(safe-area-inset-top));
+  background: var(--lb-100);
+  border-bottom: 1px solid var(--lb-200);
+}
+.brand { font-weight: 600; white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.conn { font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; }
+.me {
+  font-size: 0.9rem;
+  font-weight: 500;
+  max-width: 30vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.callbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--lb-200);
+  border-bottom: 1px solid var(--lb-300);
+}
+
+/* Layout: sidebar + thread */
+.main { flex: 1; min-height: 0; display: flex; }
+
+.sidebar {
+  width: 320px;
+  flex: 0 0 320px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-right: 1px solid var(--lb-200);
+}
+.sidebar-head { padding: 0.75rem; border-bottom: 1px solid var(--lb-100); }
+.user-list { flex: 1; overflow-y: auto; }
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--lb-100);
+  text-align: left;
+}
+.user-item:hover { background: var(--lb-50); }
+.user-item.active { background: var(--lb-100); }
+
+.dot {
+  flex: 0 0 auto;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--lb-400);
+  background: var(--white);
+}
+.dot.on { background: var(--lb-400); }
+
+.user-meta { flex: 1; min-width: 0; }
+.user-name { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.user-state { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+
+.count {
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  background: var(--lb-300);
+}
+
+.empty-note { padding: 1rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+.thread {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--lb-50);
+}
+.thread-placeholder { margin: auto; padding: 1rem; text-align: center; color: var(--ink-soft); }
+.thread-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.thread-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--lb-200);
+}
+.thread-title { flex: 1; min-width: 0; font-weight: 600; }
+.thread-title .small { font-weight: 400; color: var(--ink-soft); }
+.back-btn { display: none; }
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.messages:empty::before { content: "No messages yet."; margin: auto; color: var(--ink-soft); }
+
+.msg { max-width: 80%; display: flex; flex-direction: column; }
+.msg.mine { align-self: flex-end; align-items: flex-end; }
+.msg.theirs { align-self: flex-start; align-items: flex-start; }
+.bubble {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mine .bubble { background: var(--lb-300); }
+.theirs .bubble { background: var(--white); border: 1px solid var(--lb-200); }
+.stamp { margin-top: 0.15rem; font-size: 0.7rem; color: var(--ink-soft); }
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--white);
+  border-top: 1px solid var(--lb-200);
+}
+
+/* Phones: show either the list or the conversation */
+@media (max-width: 767.98px) {
+  .sidebar { width: 100%; flex-basis: 100%; border-right: 0; }
+  .app-shell.thread-open .sidebar { display: none; }
+  .app-shell:not(.thread-open) .thread { display: none; }
+  .back-btn { display: inline-block; }
+  .msg { max-width: 90%; }
+  .conn { display: none; }
+  .me { max-width: 38vw; }
+}
